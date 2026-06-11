@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReguFlow — Autonomous Compliance Engine for Engineers</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-slate-950 border-b border-amber-500/30 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            
+            <!-- Brand Logo (Custom Image with a Crisp White Circular Background) -->
+            <div class="flex items-center space-x-3">
+                <div class="w-11 h-11 bg-white border border-slate-300 rounded-full flex items-center justify-center overflow-hidden shadow-md">
+                    <!-- Searches for your local logo.png. If missing, defaults to a premium gray scales of justice icon -->
+                    <img id="brand-logo-img" src="/logo.png" alt="ReguFlow Logo" class="w-10 h-10 object-contain" onerror="this.style.display='none'; document.getElementById('logo-fallback-icon').style.display='block';">
+                    <div id="logo-fallback-icon" class="hidden text-slate-500 text-lg">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                </div>
+                <span class="text-xl font-extrabold tracking-tight text-white">Regu<span class="text-emerald-500 font-bold">Flow</span></span>
+            </div>
+            
+            <!-- Security Badge -->
+            <div class="flex items-center space-x-4">
+                <span class="bg-emerald-950 text-emerald-400 border border-emerald-500/30 text-xs px-3 py-1 rounded-full font-semibold flex items-center space-x-1.5">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 inline-block animate-pulse"></span>
+                    <span>Vertex API Secured</span>
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-6 py-8">
+        
+        <!-- Welcome Banner -->
+        <div class="mb-8 border-l-4 border-amber-500 pl-4">
+            <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">The Compliance Engine for Engineers & Builders</h1>
+            <p class="text-slate-500 mt-1">Deploy, audit, draft, and track regulatory flows across Africa instantly. Built for developers who build companies.</p>
+        </div>
+
+        <!-- 4-Column Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            
+            <!-- Side Column (Navigation Menu & NDPA Compliance Card) -->
+            <div class="lg:col-span-1 space-y-6">
+                <!-- Navigation Tab Buttons -->
+                <div class="space-y-2">
+                    <button onclick="switchTab('audit')" id="btn-audit" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm transition-all duration-150 bg-slate-950 text-white border-l-4 border-amber-400 shadow-sm">
+                        <i class="fa-solid fa-file-invoice text-emerald-500"></i>
+                        <span>Agent 1: CAC Auditor</span>
+                    </button>
+                    <button onclick="switchTab('rag')" id="btn-rag" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm transition-all duration-150 text-slate-600 hover:bg-slate-100">
+                        <i class="fa-solid fa-book-bookmark text-amber-500"></i>
+                        <span>Agent 2: Policy RAG</span>
+                    </button>
+                    <button onclick="switchTab('filer')" id="btn-filer" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm transition-all duration-150 text-slate-600 hover:bg-slate-100">
+                        <i class="fa-solid fa-file-pen text-emerald-500"></i>
+                        <span>Agent 3: Auto-Drafter</span>
+                    </button>
+                    <button onclick="switchTab('tracker')" id="btn-tracker" class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm transition-all duration-150 text-slate-600 hover:bg-slate-100">
+                        <i class="fa-solid fa-magnifying-glass-location text-amber-500"></i>
+                        <span>Agent 4: Live Tracker</span>
+                    </button>
+                </div>
+
+                <!-- Secure NDPA Compliance Card -->
+                <div class="border border-emerald-500/20 bg-emerald-50/50 p-4 rounded-2xl space-y-3">
+                    <h4 class="text-xs font-bold text-emerald-800 tracking-wider uppercase flex items-center space-x-1.5">
+                        <i class="fa-solid fa-shield-halved text-emerald-600"></i>
+                        <span>NDPC / NDPA Secure</span>
+                    </h4>
+                    <p class="text-slate-500 text-xs leading-relaxed">
+                        ReguFlow's architecture is fully compliant with the <strong>Nigeria Data Protection Act (NDPA)</strong>. All user information is processed in-memory and protected by enterprise-grade cloud boundaries.
+                    </p>
+                    <div class="space-y-1.5">
+                        <div class="flex items-center space-x-2 text-[10px] font-bold text-emerald-700">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>RAM-Only File Parsing</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-[10px] font-bold text-emerald-700">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>No AI Training on Private Data</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-[10px] font-bold text-emerald-700">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>AES-256 File Encryption</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Work Panels -->
+            <div class="lg:col-span-3 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm min-h-[500px]">
+                
+                <!-- TAB 1: CAC AUDITOR -->
+                <div id="tab-audit" class="space-y-6">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Agent 1: The Secure Document Auditor</h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Upload corporate registration files to auto-build secure profiles & diagnose organizational flags.</p>
+                    </div>
+
+                    <!-- File Upload Container -->
+                    <div class="border-2 border-dashed border-slate-200 rounded-xl p-8 text-center hover:border-emerald-500 transition-colors duration-150 cursor-pointer bg-slate-50" onclick="document.getElementById('cac-file-input').click()">
+                        <input type="file" id="cac-file-input" class="hidden" accept=".pdf" onchange="runAudit(this.files[0])">
+                        <i class="fa-solid fa-cloud-arrow-up text-3xl text-emerald-600 mb-3"></i>
+                        <p class="text-sm font-semibold text-slate-700">Click or Drag & Drop CAC PDF here</p>
+                        <p class="text-xs text-slate-400 mt-1">Supports Status Reports, Form CAC 1.1, or Incorporation Certificates</p>
+                    </div>
+
+                    <!-- NDPC Consent Checkbox -->
+                    <div class="flex items-start space-x-2.5 max-w-lg mx-auto bg-emerald-50/50 p-3 rounded-lg border border-emerald-500/15">
+                        <input type="checkbox" id="audit-consent-check" class="mt-1 w-4 h-4 text-emerald-600 border-slate-300 rounded focus:ring-emerald-500 cursor-pointer">
+                        <label for="audit-consent-check" class="text-xs text-slate-500 leading-tight text-left cursor-pointer select-none">
+                            I explicitly consent to ReguFlow securely auditing my corporate documents under the <strong>Nigeria Data Protection Act (NDPA)</strong> privacy standards.
+                        </label>
+                    </div>
+
+                    <!-- Loading Indicator -->
+                    <div id="audit-loading" class="hidden text-center py-12">
+                        <i class="fa-solid fa-spinner animate-spin text-3xl text-emerald-600 mb-2"></i>
+                        <p class="text-sm font-medium text-slate-600">Gemini Enterprise is auditing the file inside Vertex AI security boundaries...</p>
+                    </div>
+
+                    <!-- Results Dashboard -->
+                    <div id="audit-results" class="hidden space-y-6">
+                        <hr class="border-slate-100">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                <span class="text-xs text-slate-400 font-medium uppercase tracking-wider block">Company Name</span>
+                                <span id="res-company-name" class="font-bold text-slate-700 text-lg">-</span>
+                            </div>
+                            <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                                <span class="text-xs text-slate-400 font-medium uppercase tracking-wider block">RC Number</span>
+                                <span id="res-rc-number" class="font-bold text-slate-700 text-lg">-</span>
+                            </div>
+                        </div>
+
+                        <!-- Warnings Box -->
+                        <div id="hazard-box" class="bg-red-50 border border-red-100 p-4 rounded-xl hidden">
+                            <h4 class="text-sm font-bold text-red-800 flex items-center space-x-2">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                <span>Detected Compliance Risks</span>
+                            </h4>
+                            <ul id="res-hazards" class="list-disc list-inside text-xs text-red-700 mt-2 space-y-1"></ul>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-700 mb-3">Registered Directors</h3>
+                                <ul id="res-directors" class="space-y-2"></ul>
+                            </div>
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-700 mb-3">Share Distribution</h3>
+                                <ul id="res-shareholders" class="space-y-2"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: POLICY RAG -->
+                <div id="tab-rag" class="space-y-6 hidden">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Agent 2: Intelligent Offline Policy RAG</h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Upload offline books (like CAMA 2020 or NDPR rules) to run hyper-focused, cited compliance inquiries.</p>
+                    </div>
+
+                    <!-- PDF uploader for the index -->
+                    <div class="flex flex-col space-y-4 border border-slate-200 p-4 rounded-xl bg-slate-50">
+                        <div class="flex items-center space-x-4">
+                            <input type="file" id="rag-file-input" class="hidden" accept=".pdf" onchange="uploadRAGDocument(this.files[0])">
+                            <button onclick="document.getElementById('rag-file-input').click()" class="bg-slate-950 text-white px-4 py-2.5 rounded-lg text-xs font-bold hover:bg-slate-800 flex items-center space-x-2">
+                                <i class="fa-solid fa-file-pdf"></i>
+                                <span>Upload Legal PDF</span>
+                            </button>
+                            <span id="rag-upload-status" class="text-xs text-slate-400 font-semibold">Checking Firestore Database for pre-loaded laws...</span>
+                        </div>
+                        
+                        <!-- NDPC Consent Checkbox for Agent 2 -->
+                        <div class="flex items-start space-x-2.5 bg-emerald-50/50 p-3 rounded-lg border border-emerald-500/15">
+                            <input type="checkbox" id="rag-consent-check" class="mt-1 w-4 h-4 text-emerald-600 border-slate-300 rounded focus:ring-emerald-500 cursor-pointer">
+                            <label for="rag-consent-check" class="text-xs text-slate-500 leading-tight text-left cursor-pointer select-none">
+                                I consent to indexing this document into ReguFlow's secure in-memory vector database under NDPC privacy rules.
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Query Area -->
+                    <div class="flex space-x-2">
+                        <input type="text" id="rag-query" placeholder="Ask offline legal questions, e.g., what makes a company qualify as a small entity?" class="flex-grow border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500">
+                        <button onclick="runRAGQuery()" class="bg-emerald-600 hover:bg-emerald-700 text-white border border-amber-400/30 font-semibold text-sm px-6 rounded-xl transition-colors duration-150 flex items-center space-x-2">
+                            <i class="fa-solid fa-balance-scale"></i>
+                            <span>Query Act</span>
+                        </button>
+                    </div>
+
+                    <!-- Loading Indicator -->
+                    <div id="rag-loading" class="hidden text-center py-12">
+                        <i class="fa-solid fa-spinner animate-spin text-3xl text-emerald-600 mb-2"></i>
+                        <p class="text-sm font-medium text-slate-600">Running semantic embedding search across the uploaded legal database...</p>
+                    </div>
+
+                    <!-- Results Dashboard -->
+                    <div id="rag-results" class="hidden space-y-4">
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-100">
+                            <h3 class="text-sm font-bold text-slate-700 mb-2">Offline Legal Analysis</h3>
+                            <p id="rag-answer" class="text-sm text-slate-600 leading-relaxed whitespace-pre-wrap"></p>
+                        </div>
+                        <div class="p-4 bg-amber-50 rounded-xl border border-amber-200/50">
+                            <h4 class="text-xs font-bold text-amber-800 mb-1 flex items-center space-x-1.5">
+                                <i class="fa-solid fa-bookmark"></i>
+                                <span>Official Citations Referenced</span>
+                            </h4>
+                            <div id="rag-citations" class="text-xs text-amber-700 space-y-1"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: AUTO-DRAFTER -->
+                <div id="tab-filer" class="space-y-6 hidden">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Agent 3: Legal Board Resolution Generator</h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Automate corporate legal workflows by creating pristine, print-ready HTML/PDF Board Resolutions.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <input type="text" id="res-company" placeholder="Company Name" class="border border-slate-200 rounded-xl px-4 py-2.5 text-sm">
+                        <input type="text" id="res-rc" placeholder="RC Number" class="border border-slate-200 rounded-xl px-4 py-2.5 text-sm">
+                        <input type="text" id="res-address" placeholder="Registered Address" class="border border-slate-200 rounded-xl px-4 py-2.5 text-sm md:col-span-2">
+                        <input type="text" id="res-directors-input" placeholder="Directors Present (comma separated)" class="border border-slate-200 rounded-xl px-4 py-2.5 text-sm md:col-span-2">
+                        <input type="text" id="res-type" placeholder="Resolution Type (e.g. Open Bank Account)" class="border border-slate-200 rounded-xl px-4 py-2.5 text-sm">
+                        <input type="text" id="res-details" placeholder="Details (e.g. Open corporate account with Access Bank)" class="border border-slate-200 rounded-xl px-4 py-2.5 text-sm">
+                    </div>
+
+                    <button onclick="runFiler()" class="w-full bg-slate-950 border border-amber-400/30 hover:bg-slate-900 text-white font-bold py-3 rounded-xl transition-all duration-150 flex items-center justify-center space-x-2 text-sm">
+                        <i class="fa-solid fa-file-contract"></i>
+                        <span>Generate Board Resolution</span>
+                    </button>
+
+                    <!-- Loading Indicator -->
+                    <div id="filer-loading" class="hidden text-center py-12">
+                        <i class="fa-solid fa-spinner animate-spin text-3xl text-emerald-600 mb-2"></i>
+                        <p class="text-sm font-medium text-slate-600">Drafting official corporate documents with CAMA legal formatting...</p>
+                    </div>
+
+                    <!-- Output Container -->
+                    <div id="filer-results" class="hidden space-y-4">
+                        <div class="flex justify-between items-center">
+                            <span class="text-xs text-slate-400 font-bold">Document Preview</span>
+                            <button onclick="printDocument()" class="bg-emerald-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-emerald-700 flex items-center space-x-1.5 border border-amber-400/30">
+                                <i class="fa-solid fa-print"></i>
+                                <span>Print / Save to PDF</span>
+                            </button>
+                        </div>
+                        <div id="document-frame" class="border border-slate-200 p-8 rounded-xl bg-white shadow-inner max-h-[400px] overflow-y-auto"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: LIVE TRACKER -->
+                <div id="tab-tracker" class="space-y-6 hidden">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-900">Agent 4: Live Regulatory Tracker</h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Integrates Google Search Grounding to monitor real-time policy adjustments across FIRS, CBN, and CAC.</p>
+                    </div>
+
+                    <!-- User Onboarding Form for Pro-active Email Alerts -->
+                    <div class="bg-emerald-50/40 border border-emerald-500/10 p-5 rounded-2xl space-y-4">
+                        <h3 class="text-xs font-bold text-emerald-800 uppercase tracking-wider flex items-center space-x-1.5">
+                            <i class="fa-solid fa-user-plus text-emerald-600"></i>
+                            <span>Onboard Startup for Pro-Active Alerts</span>
+                        </h3>
+                        <p class="text-xs text-slate-500">Register your company details. Our pro-active autonomy engine runs weekly scans and drafts sector-specific advisory emails to your inbox when compliance deadlines shift.</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <input type="text" id="ob-company" placeholder="Startup Name" class="border border-slate-200 rounded-xl px-4 py-2.5 text-xs">
+                            <input type="email" id="ob-email" placeholder="Founder Email" class="border border-slate-200 rounded-xl px-4 py-2.5 text-xs">
+                            <input type="text" id="ob-sector" placeholder="Sector (e.g. Fintech, E-commerce)" class="border border-slate-200 rounded-xl px-4 py-2.5 text-xs">
+                        </div>
+                        <button onclick="onboardUser()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition-colors duration-150 flex items-center space-x-1.5 border border-amber-400/30">
+                            <i class="fa-solid fa-bell"></i>
+                            <span>Subscribe to Pro-Active Alerts</span>
+                        </button>
+                    </div>
+
+                    <hr class="border-slate-100">
+
+                    <!-- Live Query Box -->
+                    <div class="space-y-3">
+                        <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Manual Real-Time Search</h3>
+                        <div class="flex space-x-2">
+                            <input type="text" id="tracker-query" placeholder="Search live rules, e.g. What is the latest penalty fee for late CAC annual returns?" class="flex-grow border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500">
+                            <button onclick="runLiveTracker()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm px-6 rounded-xl transition-colors duration-150 flex items-center space-x-2">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <span>Search</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Loading Indicator -->
+                    <div id="tracker-loading" class="hidden text-center py-12">
+                        <i class="fa-solid fa-spinner animate-spin text-3xl text-emerald-600 mb-2"></i>
+                        <p class="text-sm font-medium text-slate-600">Querying live press releases, circular indices, and national announcements...</p>
+                    </div>
+
+                    <!-- Results Dashboard -->
+                    <div id="tracker-results" class="hidden space-y-4">
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-100">
+                            <h3 class="text-sm font-bold text-slate-700 mb-2">Live Search Grounded Analysis</h3>
+                            <p id="tracker-answer" class="text-sm text-slate-600 leading-relaxed whitespace-pre-wrap"></p>
+                        </div>
+                        <div class="p-4 bg-amber-50 rounded-xl border border-amber-200/50">
+                            <h4 class="text-xs font-bold text-amber-800 mb-2">Grounding Citations Verified by Google</h4>
+                            <div id="tracker-sources" class="space-y-1.5"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-amber-500/20 py-6 text-center text-xs text-slate-400 mt-auto">
+        <p>© 2026 ReguFlow. Built securely with Google Cloud Storage and Vertex AI Enterprise APIs.</p>
+    </footer>
+
+    <!-- Interactive Script Logic -->
+    <script>
+        const API_URL = window.location.origin + "/api/v1";
+
+        // Check if legal data is already pre-loaded in Firestore on startup
+        async function checkRegulatoryStatus() {
+            try {
+                const response = await fetch(`${API_URL}/regulatory/status`);
+                const data = await response.json();
+                const statusLabel = document.getElementById('rag-upload-status');
+                if (data.status === "ready") {
+                    statusLabel.innerText = `CAMA 2020 loaded securely from Firestore (Ready to Query!)`;
+                    statusLabel.className = "text-xs font-bold text-emerald-600";
+                    // Auto-agree to the privacy checkbox so they can query immediately
+                    document.getElementById('rag-consent-check').checked = true;
+                } else {
+                    statusLabel.innerText = `No law books uploaded yet. (Upload searchable CAMA 2020 PDF here)`;
+                    statusLabel.className = "text-xs text-slate-400 font-semibold";
+                }
+            } catch (err) {
+                console.log("Failed to check regulatory status:", err);
+            }
+        }
+
+        // Run check on page startup
+        window.onload = function() {
+            checkRegulatoryStatus();
+        }
+
+        // Tab Switcher
+        function switchTab(tab) {
+            ['audit', 'rag', 'filer', 'tracker'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                document.getElementById(`btn-${t}`).className = "w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm transition-all duration-150 text-slate-600 hover:bg-slate-100";
+            });
+            document.getElementById(`tab-${tab}`).classList.remove('hidden');
+            document.getElementById(`btn-${tab}`).className = "w-full flex items-center space-x-3 px-4 py-3 rounded-xl font-medium text-sm transition-all duration-150 bg-slate-950 text-white border-l-4 border-amber-400 shadow-sm";
+        }
+
+        // USER DATABASE: Onboard Startup Action
+        async function onboardUser() {
+            const payload = {
+                company_name: document.getElementById('ob-company').value,
+                email: document.getElementById('ob-email').value,
+                sector: document.getElementById('ob-sector').value
+            };
+
+            if (!payload.company_name || !payload.email || !payload.sector) {
+                alert("Please fill in all onboarding fields to subscribe to pro-active compliance alerts.");
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/users/onboard`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json();
+                if (response.ok) {
+                    alert(`Subscription Success! ${payload.company_name} is now registered for pro-active alerts.`);
+                    document.getElementById('ob-company').value = '';
+                    document.getElementById('ob-email').value = '';
+                    document.getElementById('ob-sector').value = '';
+                } else {
+                    alert(`Onboarding error: ${data.detail}`);
+                }
+            } catch (err) {
+                alert(`Network error: ${err}`);
+            }
+        }
+
+        // AGENT 1: Audit Action
+        async function runAudit(file) {
+            if (!file) return;
+
+            const consentChecked = document.getElementById('audit-consent-check').checked;
+            if (!consentChecked) {
+                alert("NDPC Privacy Notice: You must explicitly consent to ReguFlow's security auditing before uploading corporate documents.");
+                return;
+            }
+
+            document.getElementById('audit-loading').classList.remove('hidden');
+            document.getElementById('audit-results').classList.add('hidden');
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch(`${API_URL}/audit/cac`, {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await response.json();
+                const audit = data.audit_data;
+
+                document.getElementById('res-company-name').innerText = audit.company_name;
+                document.getElementById('res-rc-number').innerText = audit.rc_number;
+
+                const hazardBox = document.getElementById('hazard-box');
+                const hazardList = document.getElementById('res-hazards');
+                hazardList.innerHTML = '';
+                if (audit.potential_compliance_flags && audit.potential_compliance_flags.length > 0) {
+                    hazardBox.classList.remove('hidden');
+                    audit.potential_compliance_flags.forEach(flag => {
+                        const li = document.createElement('li');
+                        li.innerText = flag;
+                        hazardList.appendChild(li);
+                    });
+                } else {
+                    hazardBox.classList.add('hidden');
+                }
+
+                const dirList = document.getElementById('res-directors');
+                dirList.innerHTML = '';
+                audit.directors.forEach(dir => {
+                    const li = document.createElement('li');
+                    li.className = "flex items-center space-x-2 text-sm text-slate-600 bg-slate-50 p-2 rounded-lg";
+                    li.innerHTML = `<i class="fa-solid fa-user-tie text-emerald-600"></i><span>${dir.name} (${dir.nationality || 'Nigerian'})</span>`;
+                    dirList.appendChild(li);
+                });
+
+                const shList = document.getElementById('res-shareholders');
+                shList.innerHTML = '';
+                audit.shareholders.forEach(sh => {
+                    const li = document.createElement('li');
+                    li.className = "flex items-center space-x-2 text-sm text-slate-600 bg-slate-50 p-2 rounded-lg";
+                    li.innerHTML = `<i class="fa-solid fa-circle-nodes text-amber-500"></i><span>${sh.name} — ${sh.shares_held.toLocaleString()} shares</span>`;
+                    shList.appendChild(li);
+                });
+
+                document.getElementById('audit-results').classList.remove('hidden');
+            } catch (err) {
+                alert(`Error executing Audit: ${err}`);
+            } finally {
+                document.getElementById('audit-loading').classList.add('hidden');
+            }
+        }
+
+        // AGENT 2: Upload Document for Offline Policy RAG
+        async function uploadRAGDocument(file) {
+            if (!file) return;
+
+            const consentChecked = document.getElementById('rag-consent-check').checked;
+            if (!consentChecked) {
+                alert("NDPC Privacy Notice: You must agree to the in-memory vector indexing privacy policy to process documents.");
+                return;
+            }
+
+            const statusLabel = document.getElementById('rag-upload-status');
+            statusLabel.innerText = "Indexing document chunks into Vector memory...";
+            statusLabel.className = "text-xs font-semibold text-emerald-600 animate-pulse";
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                const response = await fetch(`${API_URL}/regulatory/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.detail || "Failed to parse this PDF.");
+                }
+                
+                statusLabel.innerText = `Successfully indexed: ${file.name}`;
+                statusLabel.className = "text-xs font-bold text-emerald-600";
+            } catch (err) {
+                statusLabel.innerText = "Indexing failed. Use a digital (searchable) PDF.";
+                statusLabel.className = "text-xs font-bold text-red-600";
+                alert(`Upload failed: ${err.message}`);
+            }
+        }
+
+        // AGENT 2: Run RAG Search Query
+        async function runRAGQuery() {
+            const query = document.getElementById('rag-query').value;
+            if (!query) return;
+
+            document.getElementById('rag-loading').classList.remove('hidden');
+            document.getElementById('rag-results').classList.add('hidden');
+
+            try {
+                const response = await fetch(`${API_URL}/regulatory/query`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question: query })
+                });
+                
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.detail || "Failed to process RAG query.");
+                }
+
+                document.getElementById('rag-answer').innerText = data.answer;
+
+                const citList = document.getElementById('rag-citations');
+                citList.innerHTML = '';
+                if (data.citations && data.citations.length > 0) {
+                    data.citations.forEach(cit => {
+                        const div = document.createElement('div');
+                        div.className = "flex items-center space-x-1.5";
+                        div.innerHTML = `<i class="fa-solid fa-scale-balanced text-amber-500"></i><span>${cit}</span>`;
+                        citList.appendChild(div);
+                    });
+                } else {
+                    citList.innerHTML = '<span>Self-derived assessment from context index.</span>';
+                }
+
+                document.getElementById('rag-results').classList.remove('hidden');
+            } catch (err) {
+                alert(`RAG Search Error: ${err.message}`);
+            } finally {
+                document.getElementById('rag-loading').classList.add('hidden');
+            }
+        }
+
+        // AGENT 3: Filer Action
+        async function runFiler() {
+            const payload = {
+                company_name: document.getElementById('res-company').value,
+                rc_number: document.getElementById('res-rc').value,
+                registered_address: document.getElementById('res-address').value,
+                directors: document.getElementById('res-directors-input').value.split(',').map(d => d.trim()),
+                resolution_type: document.getElementById('res-type').value,
+                details: document.getElementById('res-details').value
+            };
+
+            document.getElementById('filer-loading').classList.remove('hidden');
+            document.getElementById('filer-results').classList.add('hidden');
+
+            try {
+                const response = await fetch(`${API_URL}/generate/board-resolution`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await response.json();
+
+                const docFrame = document.getElementById('document-frame');
+                docFrame.innerHTML = data.html_document;
+                document.getElementById('filer-results').classList.remove('hidden');
+            } catch (err) {
+                alert(`Error generating resolution: ${err}`);
+            } finally {
+                document.getElementById('filer-loading').classList.add('hidden');
+            }
+        }
+
+        // AGENT 4: Live Tracker Action
+        async function runLiveTracker() {
+            const query = document.getElementById('tracker-query').value;
+            if (!query) return;
+
+            document.getElementById('tracker-loading').classList.remove('hidden');
+            document.getElementById('tracker-results').classList.add('hidden');
+
+            try {
+                const response = await fetch(`${API_URL}/regulatory/live-tracker`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query: query })
+                });
+                const data = await response.json();
+
+                document.getElementById('tracker-answer').innerText = data.answer;
+
+                const sourceList = document.getElementById('tracker-sources');
+                sourceList.innerHTML = '';
+                if (data.sources && data.sources.length > 0) {
+                    data.sources.forEach(src => {
+                        const a = document.createElement('a');
+                        a.href = src.url;
+                        a.target = "_blank";
+                        a.className = "block text-xs font-semibold text-emerald-700 hover:underline flex items-center space-x-1";
+                        a.innerHTML = `<i class="fa-solid fa-link"></i><span>${src.title}</span>`;
+                        sourceList.appendChild(a);
+                    });
+                } else {
+                    sourceList.innerHTML = '<span class="text-xs text-slate-500">Self-reasoned grounding without secondary links.</span>';
+                }
+
+                document.getElementById('tracker-results').classList.remove('hidden');
+            } catch (err) {
+                alert(`Error with tracker: ${err}`);
+            } finally {
+                document.getElementById('tracker-loading').classList.add('hidden');
+            }
+        }
+
+        function printDocument() {
+            const printContent = document.getElementById('document-frame').innerHTML;
+            const originalContent = document.body.innerHTML;
+            document.body.innerHTML = printContent;
+            window.print();
+            document.body.innerHTML = originalContent;
+            window.location.reload();
+        }
+    </script>
+</body>
+</html>

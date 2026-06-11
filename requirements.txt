@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+pypdf
+pydantic
+python-multipart
+python-dotenv
+google-cloud-storage
+google-genai
+numpy
+google-cloud-firestore
